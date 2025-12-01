@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital + Analog Clock</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #1a5f3f 0%, #0d3a5c 50%, #1a3a4f 100%);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Digital Clock */
+    #digital-clock {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      color: #1a5f3f;
+      background: linear-gradient(135deg, #f0f8f4 0%, #e8f4f0 100%);
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(26, 95, 63, 0.3), inset 0 0 10px rgba(13, 58, 92, 0.1);
+      border: 2px solid #1a5f3f;
+    }
+
+    /* Analog Clock */
+    .clock {
+      width: 250px;
+      height: 250px;
+      border: 8px solid #0d3a5c;
+      border-radius: 50%;
+      position: relative;
+      background: linear-gradient(135deg, #f5faf8 0%, #e8f4f0 100%);
+      box-shadow: 0 0 20px rgba(26, 95, 63, 0.4), inset 0 0 15px rgba(13, 58, 92, 0.1);
+    }
+
+    .center {
+      width: 12px;
+      height: 12px;
+      background: #0d3a5c;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      box-shadow: 0 0 5px rgba(26, 95, 63, 0.5);
+    }
+
+    .hand {
+      width: 50%;
+      height: 2px;
+      background: #1a5f3f;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 50%;
+      transform: translateY(-50%);
+      transition: all 0.05s ease-in-out;
+    }
+
+    .hand.hour {
+      height: 4px;
+      background: #0d3a5c;
+      width: 35%;
+    }
+
+    .hand.minute {
+      height: 3px;
+      background: #1a5f3f;
+      width: 45%;
+    }
+
+    .hand.second {
+      height: 2px;
+      background: #2d7a6f;
+      width: 48%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Digital Clock -->
+  <div id="digital-clock">00:00:00</div>
+
+  <!-- Analog Clock -->
+  <div class="clock">
+    <div class="center"></div>
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      // Digital Clock
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('digital-clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+      // Analog Clock
+      const hour = now.getHours() % 12;
+      const minute = now.getMinutes();
+      const second = now.getSeconds();
+
+      const hourDeg = (hour + minute / 60) * 30; // 360/12
+      const minuteDeg = (minute + second / 60) * 6; // 360/60
+      const secondDeg = second * 6;
+
+      document.getElementById('hour').style.transform = `rotate(${hourDeg}deg)`;
+      document.getElementById('minute').style.transform = `rotate(${minuteDeg}deg)`;
+      document.getElementById('second').style.transform = `rotate(${secondDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>
